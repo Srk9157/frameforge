@@ -13,10 +13,11 @@
   "backend": {
     "auth": {
       "appName": "FRAMEFORGE Studio",
-      "trustedOrigins": [
-        "http://localhost:3000",
-        "https://preview-vc4x--frameforge.amplify.app"
-      ],
+     "trustedOrigins": [
+  "http://localhost:3000",
+  "https://preview-vc4x--frameforge.amplify.app",
+  "https://frameforge.amplify.app"
+],
       "emailAndPassword": {
         "enabled": true,
         "disableSignUp": true,

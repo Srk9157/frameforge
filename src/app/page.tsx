@@ -1,4 +1,5 @@
 
+import MobileNav from "./mobile-nav";
 import ContactForm from "./contact-form";
 import type { Metadata } from "next";
 import {
@@ -8,6 +9,7 @@ import {
   PublicSocialLinks,
   PublicCollective,
 } from "./public-content";
+
 export const metadata: Metadata = {
   title: "FRAMEFORGE — Ideas forged into stories",
   description:
@@ -35,6 +37,8 @@ export default function Home() {
         <a className="header-cta" href="#contact">
           START A PROJECT <span>↗</span>
         </a>
+
+        <MobileNav />
       </header>
 
       {/* Dynamic homepage hero managed from Studio */}
@@ -92,33 +96,33 @@ export default function Home() {
       </section>
 
       <section className="collective-section section" id="collective">
-  <p className="eyebrow">03 / THE COLLECTIVE</p>
+        <p className="eyebrow">03 / THE COLLECTIVE</p>
 
-  <div className="collective-layout">
-    <h2>
-      GOOD WORK<br />
-      IS NEVER A<br />
-      <em>SOLO ACT.</em>
-    </h2>
+        <div className="collective-layout">
+          <h2>
+            GOOD WORK<br />
+            IS NEVER A<br />
+            <em>SOLO ACT.</em>
+          </h2>
 
-    <div className="collective-copy">
-      <div className="collective-symbol">✳</div>
+          <div className="collective-copy">
+            <div className="collective-symbol">✳</div>
 
-      <p>
-        We bring different perspectives, skills and creative instincts
-        together. No fixed mould. No one-size-fits-all team. Just the
-        right people, united by the work.
-      </p>
+            <p>
+              We bring different perspectives, skills and creative instincts
+              together. No fixed mould. No one-size-fits-all team. Just the
+              right people, united by the work.
+            </p>
 
-      <p className="small-copy">
-        CREATORS · EDITORS · WRITERS · FILMMAKERS · STRATEGISTS ·
-        COLLABORATORS
-      </p>
-    </div>
-  </div>
+            <p className="small-copy">
+              CREATORS · EDITORS · WRITERS · FILMMAKERS · STRATEGISTS ·
+              COLLABORATORS
+            </p>
+          </div>
+        </div>
 
-  <PublicCollective />
-</section>
+        <PublicCollective />
+      </section>
 
       <section className="contact-section" id="contact">
         <div className="section contact-inner">

@@ -9,6 +9,70 @@ import type { Database } from "@/db.types";
 type Project = Database["public"]["Tables"]["projects"]["Row"];
 type Service = Database["public"]["Tables"]["services"]["Row"];
 
+function SkeletonBlock({ className = "" }: { className?: string }) {
+  return (
+    <div
+      className={`ff-skeleton ${className}`}
+      aria-hidden="true"
+    />
+  );
+}
+
+function ProjectGridSkeleton() {
+  return (
+    <div className="project-grid" aria-label="Loading projects" aria-busy="true">
+      {Array.from({ length: 3 }).map((_, index) => (
+        <article className="project-card" key={index}>
+          <div className="project-visual">
+            <SkeletonBlock className="ff-skeleton-media" />
+          </div>
+          <div className="project-meta">
+            <SkeletonBlock className="ff-skeleton-line ff-skeleton-short" />
+            <SkeletonBlock className="ff-skeleton-line ff-skeleton-medium" />
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function ServicesSkeleton() {
+  return (
+    <div className="service-list" aria-label="Loading services" aria-busy="true">
+      {Array.from({ length: 4 }).map((_, index) => (
+        <div className="service-row" key={index}>
+          <SkeletonBlock className="ff-skeleton-line ff-skeleton-number" />
+          <SkeletonBlock className="ff-skeleton-line ff-skeleton-title" />
+          <SkeletonBlock className="ff-skeleton-line ff-skeleton-description" />
+          <SkeletonBlock className="ff-skeleton-line ff-skeleton-arrow" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CollectiveSkeleton() {
+  return (
+    <div className="public-collective" aria-label="Loading collective" aria-busy="true">
+      <div className="public-collective-grid">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <article className="public-member-card" key={index}>
+            <div className="public-member-photo">
+              <SkeletonBlock className="ff-skeleton-media" />
+            </div>
+            <div className="public-member-info">
+              <SkeletonBlock className="ff-skeleton-line ff-skeleton-name" />
+              <SkeletonBlock className="ff-skeleton-line ff-skeleton-role" />
+              <SkeletonBlock className="ff-skeleton-line ff-skeleton-bio" />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
 export function PublicProjects() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
@@ -37,7 +101,7 @@ export function PublicProjects() {
   return (
     <div className="project-grid">
       {loading ? (
-        <p className="placeholder-note">LOADING SELECTED WORK...</p>
+  <ProjectGridSkeleton />
       ) : projects.length === 0 ? (
         <p className="placeholder-note">
           NEW WORK IS CURRENTLY BEING FORGED. CHECK BACK SOON.
@@ -122,7 +186,7 @@ export function PublicServices() {
   return (
     <div className="service-list">
       {loading ? (
-        <p className="placeholder-note">LOADING OUR SERVICES...</p>
+  <ServicesSkeleton />
       ) : services.length === 0 ? (
         <p className="placeholder-note">
           OUR SERVICES ARE BEING UPDATED. CHECK BACK SOON.
@@ -374,13 +438,9 @@ export function PublicCollective() {
     void loadMembers();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="public-collective">
-        <p className="placeholder-note">LOADING THE COLLECTIVE...</p>
-      </div>
-    );
-  }
+ if (loading) {
+  return <CollectiveSkeleton />;
+}
 
   if (members.length === 0) {
     return (

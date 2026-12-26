@@ -1151,12 +1151,9 @@ h2 em { color: var(--orange); font-style: normal; }
   .ff-form-actions button {
     width: 100%;
   }
-}
-
-/* =========================================
+}/* =========================================
    FRAMEFORGE — PROJECT LIBRARY CONTROLS
 ========================================= */
-
 .ff-library-controls {
   margin: 30px 0 26px;
   padding: 22px;
@@ -1164,7 +1161,6 @@ h2 em { color: var(--orange); font-style: normal; }
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 12px;
 }
-
 .ff-search-wrap {
   display: flex;
   align-items: center;
@@ -3394,5 +3390,371 @@ h2 em { color: var(--orange); font-style: normal; }
 
   .public-member-card:hover .public-member-photo img {
     transform: none;
+  }
+}
+
+.studio-admin-search {
+  margin: 24px 0;
+}
+
+.studio-admin-search input,
+.studio-admin-form input {
+  width: 100%;
+  padding: 15px 17px;
+  background: #111;
+  border: 1px solid #303030;
+  color: #fff;
+  font: inherit;
+  outline: none;
+}
+
+.studio-admin-search input:focus,
+.studio-admin-form input:focus {
+  border-color: #999;
+}
+
+.studio-admin-list {
+  display: grid;
+  gap: 12px;
+}
+
+.studio-admin-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 20px;
+  border: 1px solid #292929;
+  background: #0c0c0c;
+}
+
+.studio-admin-avatar {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #252525;
+  color: #fff;
+  font-size: 17px;
+}
+
+.studio-admin-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.studio-admin-details h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.studio-admin-details p {
+  margin: 0 0 8px;
+  color: #999;
+  overflow-wrap: anywhere;
+}
+
+.studio-admin-details small,
+.studio-admin-protected {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: #aaa;
+}
+
+.studio-admin-protected {
+  border: 1px solid #444;
+  padding: 7px 9px;
+  white-space: nowrap;
+}
+
+.studio-admin-invite-heading {
+  margin-top: 65px;
+}
+
+.studio-admin-form {
+  max-width: 580px;
+  display: grid;
+  gap: 13px;
+}
+
+.studio-admin-form label {
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #aaa;
+}
+
+.studio-admin-form button {
+  margin-top: 12px;
+  padding: 16px 20px;
+  background: #fff;
+  color: #080808;
+  border: 1px solid #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+}
+
+.studio-admin-form button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.studio-admin-form > p {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.studio-admin-error {
+  color: #ff8585;
+  font-size: 13px;
+}
+
+.studio-admin-success {
+  color: #9bd5a4;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .studio-admin-card {
+    padding: 14px;
+    gap: 11px;
+  }
+
+  .studio-admin-protected {
+    font-size: 8px;
+    padding: 6px;
+  }
+}
+
+/* FRAMEFORGE — Administrator Management */
+
+.studio-admin-revoke {
+  padding: 9px 12px;
+  background: transparent;
+  border: 1px solid #704040;
+  color: #e08b8b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.studio-admin-revoke:hover {
+  background: #572525;
+  color: #fff;
+}
+
+.studio-admin-revoke:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .studio-admin-revoke {
+    padding: 7px;
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   FRAMEFORGE — PREMIUM SKELETON LOADING
+========================================= */
+
+.ff-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #191817;
+  border: 1px solid rgba(255, 255, 255, 0.035);
+}
+
+.ff-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 121, 31, 0.10) 45%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 100%
+  );
+  animation: ff-skeleton-shimmer 1.7s ease-in-out infinite;
+}
+
+@keyframes ff-skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ff-skeleton-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ff-skeleton-line {
+  display: block;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.ff-skeleton-short {
+  width: 25%;
+}
+
+.ff-skeleton-medium {
+  width: 43%;
+}
+
+.ff-skeleton-number {
+  width: 28px;
+}
+
+.ff-skeleton-title {
+  width: 65%;
+  height: 19px;
+}
+
+.ff-skeleton-description {
+  width: 75%;
+  height: 12px;
+}
+
+.ff-skeleton-arrow {
+  width: 16px;
+  height: 16px;
+}
+
+.ff-skeleton-name {
+  width: 65%;
+  height: 22px;
+}
+
+.ff-skeleton-role {
+  width: 38%;
+  height: 10px;
+}
+
+.ff-skeleton-bio {
+  width: 90%;
+  height: 12px;
+  margin-top: 8px;
+}
+
+/* Respect visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ff-skeleton::after {
+    animation: none;
+  }
+}
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .mobile-nav {
+    display: block;
+    position: relative;
+    z-index: 1001;
+    margin-left: 12px;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 76px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 3px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+
+  .mobile-menu-icon {
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  .mobile-menu-button:focus-visible,
+  .mobile-menu-panel a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    width: min(86vw, 340px);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    animation: mobileMenuEnter 180ms ease-out;
+  }
+
+  .mobile-menu-panel > a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 12px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .mobile-menu-panel > .mobile-menu-cta {
+    justify-content: space-between;
+    min-height: 48px;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .mobile-menu-panel a:hover {
+    opacity: 0.7;
+  }
+}
+
+@keyframes mobileMenuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-panel {
+    animation: none;
   }
 }

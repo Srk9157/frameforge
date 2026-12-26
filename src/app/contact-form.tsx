@@ -31,10 +31,8 @@ export default function ContactForm() {
         String(formData.get("service_required") || "").trim() || null,
       project_budget:
         String(formData.get("project_budget") || "").trim() || null,
-      message: String(formData.get("message") || "").trim(),
-
+      message: String(formData.get("message") || "").trim(),      
     };
-
     if (
       !enquiry.customer_name ||
       !enquiry.email ||

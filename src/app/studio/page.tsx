@@ -21,6 +21,7 @@ export default async function StudioDashboard() {
 <a href="/studio/homepage">Homepage</a>
 <a href="/studio/social-links">Social Links</a>
 <a href="/studio/enquiries">Enquiries</a>
+<a href="/studio/administrators">Administrators</a>
 
           <a href="#settings">Site settings</a>
         </nav>
