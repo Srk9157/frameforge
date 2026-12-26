@@ -1,6 +1,7 @@
 
 "use client";
 
+import { optimizedImageUrl } from "@/lib/optimized-image";
 import { useEffect, useState } from "react";
 import { backend } from "@/lib/backend";
 import type { Database } from "@/db.types";
@@ -22,7 +23,6 @@ export function PublicProjects() {
           .order("display_order", { ascending: true });
 
         if (error) throw error;
-
         setProjects(data ?? []);
       } catch (error) {
         console.error("FRAMEFORGE projects loading failed:", error);
@@ -35,64 +35,62 @@ export function PublicProjects() {
   }, []);
 
   return (
-    <>
-      <div className="project-grid">
-        {loading ? (
-          <p className="placeholder-note">LOADING SELECTED WORK...</p>
-        ) : projects.length === 0 ? (
-          <p className="placeholder-note">
-            NEW WORK IS CURRENTLY BEING FORGED. CHECK BACK SOON.
-          </p>
-        ) : (
-          projects.map((project, index) => (
-            <article
-              className={`project-card project-${["one", "two", "three"][index % 3]}`}
-              key={project.id}
+    <div className="project-grid">
+      {loading ? (
+        <p className="placeholder-note">LOADING SELECTED WORK...</p>
+      ) : projects.length === 0 ? (
+        <p className="placeholder-note">
+          NEW WORK IS CURRENTLY BEING FORGED. CHECK BACK SOON.
+        </p>
+      ) : (
+        projects.map((project, index) => (
+          <article
+            className={`project-card project-${["one", "two", "three"][index % 3]}`}
+            key={project.id}
+          >
+            <div
+              className="project-visual"
+              style={
+                project.thumbnail_url
+                  ? {
+                      backgroundImage: `url("${optimizedImageUrl(project.thumbnail_url, 1200)}")`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                    }
+                  : undefined
+              }
             >
-              <div
-                className="project-visual"
-                style={
-                  project.thumbnail_url
-                    ? {
-                        backgroundImage: `url("${project.thumbnail_url}")`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                      }
-                    : undefined
-                }
-              >
-                <span className="project-code">
-                  FF—{String(index + 1).padStart(3, "0")}
+              <span className="project-code">
+                FF—{String(index + 1).padStart(3, "0")}
+              </span>
+
+              {!project.thumbnail_url && (
+                <span className="visual-mark">
+                  F<span>/</span>F
                 </span>
+              )}
 
-                {!project.thumbnail_url && (
-                  <span className="visual-mark">
-                    F<span>/</span>F
-                  </span>
-                )}
+              {project.project_url && (
+                <a
+                  className="project-open"
+                  href={project.project_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title}`}
+                >
+                  ↗
+                </a>
+              )}
+            </div>
 
-                {project.project_url && (
-                  <a
-                    className="project-open"
-                    href={project.project_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.title}`}
-                  >
-                    ↗
-                  </a>
-                )}
-              </div>
-
-              <div className="project-meta">
-                <span>{project.category}</span>
-                <span>{project.title}</span>
-              </div>
-            </article>
-          ))
-        )}
-      </div>
-    </>
+            <div className="project-meta">
+              <span>{project.category}</span>
+              <span>{project.title}</span>
+            </div>
+          </article>
+        ))
+      )}
+    </div>
   );
 }
 
@@ -110,7 +108,6 @@ export function PublicServices() {
           .order("display_order", { ascending: true });
 
         if (error) throw error;
-
         setServices(data ?? []);
       } catch (error) {
         console.error("FRAMEFORGE services loading failed:", error);
@@ -136,11 +133,8 @@ export function PublicServices() {
             <span className="service-number">
               {String(index + 1).padStart(2, "0")}
             </span>
-
             <h3>{service.title}</h3>
-
             <p>{service.description || "More details coming soon."}</p>
-
             <span className="service-arrow">↗</span>
           </div>
         ))
@@ -165,7 +159,6 @@ export function PublicSocialLinks() {
           .order("display_order", { ascending: true });
 
         if (error) throw error;
-
         setLinks(data ?? []);
       } catch (error) {
         console.error("FRAMEFORGE social links loading failed:", error);
@@ -191,7 +184,12 @@ export function PublicSocialLinks() {
           title={link.platform}
         >
           {link.icon_url ? (
-            <img src={link.icon_url} alt="" />
+            <img
+              src={optimizedImageUrl(link.icon_url, 128)}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
           ) : (
             <span>{link.platform}</span>
           )}
@@ -228,7 +226,6 @@ export function PublicHero() {
           .limit(1);
 
         if (error) throw error;
-
         if (data && data.length > 0) {
           setContent(data[0]);
         }
@@ -297,8 +294,10 @@ export function PublicHero() {
         {imageUrl && (
           <img
             className="hero-art-image"
-            src={imageUrl}
+            src={optimizedImageUrl(imageUrl, 1800)}
             alt="FRAMEFORGE cinematic hero artwork"
+            fetchPriority="high"
+            decoding="async"
             style={{
               objectPosition: settings.imagePosition || "center",
             }}
@@ -364,7 +363,6 @@ export function PublicCollective() {
           .order("display_order", { ascending: true });
 
         if (error) throw error;
-
         setMembers(data ?? []);
       } catch (error) {
         console.error("FRAMEFORGE collective loading failed:", error);
@@ -405,7 +403,12 @@ export function PublicCollective() {
             <article className="public-member-card" key={member.id}>
               <div className="public-member-photo">
                 {member.image_url ? (
-                  <img src={member.image_url} alt={member.name} />
+                  <img
+                    src={optimizedImageUrl(member.image_url, 700)}
+                    alt={member.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 ) : (
                   <div className="public-member-placeholder">
                     FF<span>/{String(index + 1).padStart(2, "0")}</span>
