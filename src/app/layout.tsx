@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     "An independent creative collective bringing together filmmakers, creators, editors, writers and strategists to turn ideas into powerful visual experiences.",
 
   applicationName: "FRAMEFORGE",
+verification: {
+  google: "nENj4c8BWom9LTiNrCtBee2E1Digq8HKuMKzsZGf3yU",
+},
 
   openGraph: {
     title: "FRAMEFORGE — Ideas forged into stories",
