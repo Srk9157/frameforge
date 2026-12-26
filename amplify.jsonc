@@ -14,7 +14,8 @@
     "auth": {
       "appName": "FRAMEFORGE Studio",
       "trustedOrigins": [
-        "http://localhost:3000"
+        "http://localhost:3000",
+        "https://preview-vc4x--frameforge.amplify.app"
       ],
       "emailAndPassword": {
         "enabled": true,
