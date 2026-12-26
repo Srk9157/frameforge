@@ -1,5 +1,6 @@
 
 import ContactForm from "./contact-form";
+import type { Metadata } from "next";
 import {
   PublicHero,
   PublicProjects,
@@ -7,6 +8,14 @@ import {
   PublicSocialLinks,
   PublicCollective,
 } from "./public-content";
+export const metadata: Metadata = {
+  title: "FRAMEFORGE — Ideas forged into stories",
+  description:
+    "An independent creative collective bringing together filmmakers, creators, editors, writers and strategists to turn ideas into powerful visual experiences.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (
