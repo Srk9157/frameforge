@@ -1,3 +1,4 @@
+
 import { isStudioOwner } from "@/lib/studio-owner";
 import { NextRequest, NextResponse } from "next/server";
 import { getStudioAdmin } from "@/lib/studio-auth";
@@ -15,10 +16,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const search = request.nextUrl.searchParams
-      .get("search")
-      ?.trim()
-      .toLowerCase() || "";
+    const search =
+      request.nextUrl.searchParams.get("search")?.trim().toLowerCase() || "";
 
     const pool = await getAdminDatabasePool();
 
@@ -30,6 +29,7 @@ export async function GET(request: NextRequest) {
 
     const adminService = getStudioAdminService();
     const members = membershipResult.rows;
+
     const users: Array<{
       id: string;
       email: string;
@@ -114,8 +114,10 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
+
     const name =
       typeof body.name === "string" ? body.name.trim() : "";
+
     const email =
       typeof body.email === "string"
         ? body.email.trim().toLowerCase()
@@ -141,34 +143,100 @@ export async function POST(request: NextRequest) {
 
     const adminService = getStudioAdminService();
 
-    const { data, error } = await adminService.createUser({
-      email,
-      name,
-    });
+    let newUserId: string | null = null;
+    let accountName = name;
+    let accountAlreadyExisted = false;
 
-    if (error || !data?.user?.id) {
-      return NextResponse.json(
-        { error: error?.message || "Unable to create this administrator account." },
-        { status: 400 }
+    // Find an existing authentication account by email.
+    let offset = 0;
+    let total = 0;
+
+    do {
+      const result = await adminService.listUsers({
+        limit: 100,
+        offset,
+      });
+
+      if (result.error) {
+        throw new Error(
+          "Unable to check existing administrator accounts."
+        );
+      }
+
+      const users = result.data?.users ?? [];
+      total = result.data?.total ?? users.length;
+
+      const existingUser = users.find(
+        (user) =>
+          (user.email ?? "").trim().toLowerCase() === email
       );
+
+      if (existingUser) {
+        newUserId = existingUser.id;
+        accountName = existingUser.name ?? name;
+        accountAlreadyExisted = true;
+        break;
+      }
+
+      offset += users.length;
+
+      if (users.length === 0) {
+        break;
+      }
+    } while (offset < total);
+
+    // Create an account only when no existing account was found.
+    if (!newUserId) {
+      const { data, error } = await adminService.createUser({
+        email,
+        name,
+      });
+
+      if (error || !data?.user?.id) {
+        return NextResponse.json(
+          {
+            error:
+              error?.message ||
+              "Unable to create this administrator account.",
+          },
+          { status: 400 }
+        );
+      }
+
+      newUserId = data.user.id;
     }
 
-    const newUserId = data.user.id;
+    // Restore Studio membership or assign it for a new account.
     const pool = await getAdminDatabasePool();
 
     try {
-      await pool.query(
+      const membershipResult = await pool.query(
         `INSERT INTO public.studio_admins (user_id)
-         VALUES ($1)`,
+         VALUES ($1)
+         ON CONFLICT DO NOTHING
+         RETURNING user_id`,
         [newUserId]
       );
+
+      if (membershipResult.rowCount === 0) {
+        return NextResponse.json(
+          {
+            error:
+              "This account already has Studio administrator access.",
+          },
+          { status: 409 }
+        );
+      }
     } catch (databaseError) {
-      console.error("Administrator membership insert failed:", databaseError);
+      console.error(
+        "Administrator membership insert failed:",
+        databaseError
+      );
 
       return NextResponse.json(
         {
           error:
-            "The account was created, but Studio access could not be assigned. Please contact the owner before trying again.",
+            "The account was found or created, but Studio access could not be assigned. Please contact the owner before trying again.",
         },
         { status: 500 }
       );
@@ -177,19 +245,22 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: true,
+        message: accountAlreadyExisted
+          ? "Existing account successfully restored as a Studio administrator."
+          : "New administrator account successfully created.",
         administrator: {
           id: newUserId,
-          name,
+          name: accountName,
           email,
         },
       },
-      { status: 201 }
+      { status: accountAlreadyExisted ? 200 : 201 }
     );
   } catch (error) {
     console.error("Administrator creation error:", error);
 
     return NextResponse.json(
-      { error: "Unable to create the administrator." },
+      { error: "Unable to create or restore the administrator." },
       { status: 500 }
     );
   }
@@ -222,12 +293,12 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-  if (isStudioOwner(userId)) {
-  return NextResponse.json(
-    { error: "The SéNak owner account cannot be removed." },
-    { status: 403 }
-  );
-}
+    if (isStudioOwner(userId)) {
+      return NextResponse.json(
+        { error: "The SéNak owner account cannot be removed." },
+        { status: 403 }
+      );
+    }
 
     const pool = await getAdminDatabasePool();
 
@@ -249,6 +320,7 @@ export async function DELETE(request: NextRequest) {
 
     try {
       const adminService = getStudioAdminService();
+
       const revokeResult = await adminService.revokeUserSessions({
         userId,
       });
@@ -257,7 +329,10 @@ export async function DELETE(request: NextRequest) {
         !revokeResult.error &&
         revokeResult.data?.success === true;
     } catch (revokeError) {
-      console.error("Administrator session revocation failed:", revokeError);
+      console.error(
+        "Administrator session revocation failed:",
+        revokeError
+      );
     }
 
     return NextResponse.json({
