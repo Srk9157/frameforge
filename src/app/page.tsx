@@ -11,7 +11,7 @@ import {
 } from "./public-content";
 
 export const metadata: Metadata = {
-  title: "FRAMEFORGE — Ideas forged into stories",
+  title: "SéNak — Ideas forged into stories",
   description:
     "An independent creative collective bringing together filmmakers, creators, editors, writers and strategists to turn ideas into powerful visual experiences.",
   alternates: {
@@ -23,8 +23,8 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="wordmark" href="#" aria-label="FRAMEFORGE home">
-          FRAMEFORGE<span>®</span>
+        <a className="wordmark" href="#" aria-label="SéNak home">
+          SéNak
         </a>
 
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -145,8 +145,8 @@ export default function Home() {
       </section>
 
       <footer className="site-footer">
-        <a className="wordmark" href="#" aria-label="FRAMEFORGE home">
-          FRAMEFORGE<span>®</span>
+        <a className="wordmark" href="#" aria-label="SéNak home">
+          SéNak
         </a>
 
         <span>IDEAS FORGED INTO STORIES.</span>
@@ -154,7 +154,7 @@ export default function Home() {
         <PublicSocialLinks />
 
         <span>
-          © {new Date().getFullYear()} FRAMEFORGE COLLECTIVE
+          © {new Date().getFullYear()} SéNak COLLECTIVE
         </span>
       </footer>
     </main>

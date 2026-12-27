@@ -233,7 +233,7 @@ export async function DELETE(request: NextRequest) {
 
     if (userId === ownerId) {
       return NextResponse.json(
-        { error: "The FRAMEFORGE owner account cannot be removed." },
+        { error: "The SéNak owner account cannot be removed." },
         { status: 403 }
       );
     }

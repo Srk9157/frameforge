@@ -176,7 +176,7 @@ export default function EnquiriesManager() {
     <main className="ff-enquiries-page">
       <header className="ff-enquiries-header">
         <div>
-          <p className="ff-enquiries-eyebrow">FRAMEFORGE / STUDIO</p>
+          <p className="ff-enquiries-eyebrow">SéNak / STUDIO</p>
           <h1>Enquiries<span>.</span></h1>
           <p className="ff-enquiries-subtitle">
             Your inbox for conversations, opportunities and new projects.
@@ -390,7 +390,7 @@ export default function EnquiriesManager() {
                 <a
                   className="ff-enquiry-reply"
                   href={`mailto:${selected.email}?subject=${encodeURIComponent(
-                    "Regarding your FRAMEFORGE enquiry"
+                    "Regarding your SéNak enquiry"
                   )}`}
                 >
                   Reply by email ↗

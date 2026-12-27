@@ -27,7 +27,7 @@ export default function LoginForm() {
 
       if (signInError) {
         console.error(
-          "FRAMEFORGE authentication error:",
+          "SéNak authentication error:",
           signInError
         );
 
@@ -40,7 +40,7 @@ export default function LoginForm() {
       router.replace("/studio");
       router.refresh();
     } catch (err) {
-      console.error("FRAMEFORGE connection error:", err);
+      console.error("SéNak connection error:", err);
       setError("Unable to connect. Check the browser console for details.");
     } finally {
       setLoading(false);
@@ -50,7 +50,7 @@ export default function LoginForm() {
   return (
     <main className="studio-login">
       <a className="studio-login-brand" href="/">
-        FRAMEFORGE<span>®</span>
+        SéNak<span>®</span>
       </a>
 
       <div className="studio-login-content">
@@ -66,7 +66,7 @@ export default function LoginForm() {
         </h1>
 
         <p className="studio-login-description">
-          A private space for the people who make FRAMEFORGE happen.
+          A private space for the people who make SéNak happen.
           Sign in to access your Studio.
         </p>
 
@@ -121,12 +121,12 @@ export default function LoginForm() {
         </form>
 
         <p className="studio-login-footnote">
-          ACCESS BY INVITATION ONLY · FRAMEFORGE COLLECTIVE
+          ACCESS BY INVITATION ONLY · SéNak COLLECTIVE
         </p>
       </div>
 
       <div className="studio-login-footer">
-        <span>FRAMEFORGE® STUDIO</span>
+        <span>SéNak® STUDIO</span>
         <a href="/">BACK TO WEBSITE ↗</a>
       </div>
     </main>

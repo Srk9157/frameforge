@@ -60,7 +60,7 @@ function ProjectThumbnail({ project }: { project: Project }) {
     return (
       <div className="ff-thumbnail-fallback">
         <span className="ff-thumbnail-mark">F.</span>
-        <span>FRAMEFORGE / PROJECT {project.id}</span>
+        <span>SéNak / PROJECT {project.id}</span>
         <small>{project.category.toUpperCase()}</small>
       </div>
     );
@@ -386,7 +386,7 @@ export default function ProjectsManager() {
     <main className="studio-main">
       <header className="studio-topbar">
         <div>
-          <span className="studio-topbar-label">FRAMEFORGE / STUDIO</span>
+          <span className="studio-topbar-label">SéNak / STUDIO</span>
           <h1>
             Projects<span>.</span>
           </h1>
@@ -406,7 +406,7 @@ export default function ProjectsManager() {
         </h2>
         <p>
           Create, edit and curate the films, campaigns and creative
-          projects that represent FRAMEFORGE.
+          projects that represent SéNak.
         </p>
       </section>
 

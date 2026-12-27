@@ -146,7 +146,7 @@ export default function AdministratorsManager() {
     <main className="studio-dashboard">
       <aside className="studio-sidebar">
         <a href="/" className="studio-dashboard-brand">
-          FRAMEFORGE<span>®</span>
+          SéNak<span>®</span>
         </a>
 
         <p className="studio-sidebar-label">WORKSPACE</p>
@@ -174,7 +174,7 @@ export default function AdministratorsManager() {
         <header className="studio-topbar">
           <div>
             <span className="studio-topbar-label">
-              FRAMEFORGE / STUDIO
+              SéNak / STUDIO
             </span>
             <h1>Administrators<span>.</span></h1>
           </div>
@@ -184,7 +184,7 @@ export default function AdministratorsManager() {
           <p className="studio-eyebrow">ACCESS CONTROL</p>
           <h2>THE PEOPLE BEHIND<br />THE <em>CONTROL ROOM.</em></h2>
           <p>
-            Invite people to manage FRAMEFORGE with their own individual
+            Invite people to manage SéNak with their own individual
             accounts. You can review who has access here.
           </p>
         </div>
@@ -299,7 +299,7 @@ export default function AdministratorsManager() {
         </form>
 
         <div className="studio-bottom-note">
-          <span>FRAMEFORGE® STUDIO</span>
+          <span>SéNak® STUDIO</span>
           <span>IDEAS FORGED INTO STORIES.</span>
         </div>
       </section>

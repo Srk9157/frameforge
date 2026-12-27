@@ -280,7 +280,7 @@ export default function CollectiveManager() {
           </p>
           <h1>Collective Manager</h1>
           <p>
-            Manage the people behind FRAMEFORGE.
+            Manage the people behind SéNak.
           </p>
         </div>
       </div>

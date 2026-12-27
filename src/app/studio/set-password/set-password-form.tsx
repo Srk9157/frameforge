@@ -67,7 +67,7 @@ function PasswordForm() {
   return (
     <main className="studio-login-page">
       <form className="studio-login-form" onSubmit={handleSubmit}>
-        <p className="studio-eyebrow">FRAMEFORGE / STUDIO</p>
+        <p className="studio-eyebrow">SéNak / STUDIO</p>
         <h1>Set your password<span>.</span></h1>
         <p>
           Create a secure password for your individual administrator account.

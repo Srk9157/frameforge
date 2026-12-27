@@ -128,7 +128,7 @@ h2 em { color: var(--orange); font-style: normal; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* FRAMEFORGE STUDIO LOGIN */
+/* SéNak STUDIO LOGIN */
 
 .studio-login {
   min-height: 100vh;
@@ -310,7 +310,7 @@ h2 em { color: var(--orange); font-style: normal; }
   }
 }
 
-/* FRAMEFORGE PRIVATE STUDIO DASHBOARD */
+/* SéNak PRIVATE STUDIO DASHBOARD */
 
 .studio-dashboard {
   min-height: 100vh;
@@ -617,7 +617,7 @@ h2 em { color: var(--orange); font-style: normal; }
   }
 }
 
-/* FRAMEFORGE — PROJECTS MANAGER */
+/* SéNak — PROJECTS MANAGER */
 
 .projects-back-link {
   color: #ff791f;
@@ -757,7 +757,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* ==========================================
-   FRAMEFORGE PROJECTS MANAGER
+   SéNak PROJECTS MANAGER
 ========================================== */
 
 .ff-projects-section {
@@ -1152,7 +1152,7 @@ h2 em { color: var(--orange); font-style: normal; }
     width: 100%;
   }
 }/* =========================================
-   FRAMEFORGE — PROJECT LIBRARY CONTROLS
+   SéNak — PROJECT LIBRARY CONTROLS
 ========================================= */
 .ff-library-controls {
   margin: 30px 0 26px;
@@ -1415,7 +1415,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* =========================================
-   FRAMEFORGE — SERVICES MANAGER
+   SéNak — SERVICES MANAGER
 ========================================= */
 
 .ff-service-list {
@@ -1479,7 +1479,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* =========================================
-   FRAMEFORGE — ENQUIRIES MANAGER
+   SéNak — ENQUIRIES MANAGER
 ========================================= */
 
 .ff-enquiries-page {
@@ -1994,7 +1994,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* =========================================
-   FRAMEFORGE — CONTACT FORM
+   SéNak — CONTACT FORM
    ========================================= */
 
 .contact-bottom {
@@ -2222,7 +2222,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* =========================================
-   FRAMEFORGE — SOCIAL LINKS MANAGER
+   SéNak — SOCIAL LINKS MANAGER
 ========================================= */
 
 .ff-social-manager-list {
@@ -2354,7 +2354,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* =========================================
-   FRAMEFORGE — SOCIAL LINKS STUDIO
+   SéNak — SOCIAL LINKS STUDIO
 ========================================= */
 
 .ff-manager {
@@ -2698,7 +2698,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* =========================================
-   FRAMEFORGE — HOMEPAGE EDITOR
+   SéNak — HOMEPAGE EDITOR
 ========================================= */
 
 .homepage-editor {
@@ -2897,7 +2897,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* =========================================
-   FRAMEFORGE — COLLECTIVE MANAGER
+   SéNak — COLLECTIVE MANAGER
 ========================================= */
 
 .collective-manager {
@@ -3210,7 +3210,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* =========================================
-   FRAMEFORGE — PUBLIC COLLECTIVE
+   SéNak — PUBLIC COLLECTIVE
 ========================================= */
 
 .public-collective {
@@ -3530,7 +3530,7 @@ h2 em { color: var(--orange); font-style: normal; }
   }
 }
 
-/* FRAMEFORGE — Administrator Management */
+/* SéNak — Administrator Management */
 
 .studio-admin-revoke {
   padding: 9px 12px;
@@ -3562,7 +3562,7 @@ h2 em { color: var(--orange); font-style: normal; }
 }
 
 /* =========================================
-   FRAMEFORGE — PREMIUM SKELETON LOADING
+   SéNak — PREMIUM SKELETON LOADING
 ========================================= */
 
 .ff-skeleton {

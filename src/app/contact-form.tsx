@@ -60,7 +60,7 @@ export default function ContactForm() {
       setMessageType("success");
       setMessage("Your enquiry has been received. We'll be in touch soon.");
     } catch (error) {
-      console.error("FRAMEFORGE enquiry submission failed:", error);
+      console.error("SéNak enquiry submission failed:", error);
       setMessageType("error");
       setMessage(
         "We couldn't submit your enquiry. Please try again in a moment."

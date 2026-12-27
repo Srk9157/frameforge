@@ -89,7 +89,7 @@ export function PublicProjects() {
         if (error) throw error;
         setProjects(data ?? []);
       } catch (error) {
-        console.error("FRAMEFORGE projects loading failed:", error);
+        console.error("SéNak projects loading failed:", error);
       } finally {
         setLoading(false);
       }
@@ -174,7 +174,7 @@ export function PublicServices() {
         if (error) throw error;
         setServices(data ?? []);
       } catch (error) {
-        console.error("FRAMEFORGE services loading failed:", error);
+        console.error("SéNak services loading failed:", error);
       } finally {
         setLoading(false);
       }
@@ -225,7 +225,7 @@ export function PublicSocialLinks() {
         if (error) throw error;
         setLinks(data ?? []);
       } catch (error) {
-        console.error("FRAMEFORGE social links loading failed:", error);
+        console.error("SéNak social links loading failed:", error);
       } finally {
         setLoading(false);
       }
@@ -294,7 +294,7 @@ export function PublicHero() {
           setContent(data[0]);
         }
       } catch (error) {
-        console.error("FRAMEFORGE homepage loading failed:", error);
+        console.error("SéNak homepage loading failed:", error);
       }
     }
 
@@ -353,13 +353,13 @@ export function PublicHero() {
 
       <div
         className={`hero-art${imageUrl ? " hero-art-has-image" : ""}`}
-        aria-label="FRAMEFORGE hero artwork"
+        aria-label="SéNak hero artwork"
       >
         {imageUrl && (
           <img
             className="hero-art-image"
             src={optimizedImageUrl(imageUrl, 1800)}
-            alt="FRAMEFORGE cinematic hero artwork"
+            alt="SéNak cinematic hero artwork"
             fetchPriority="high"
             decoding="async"
             style={{
@@ -429,7 +429,7 @@ export function PublicCollective() {
         if (error) throw error;
         setMembers(data ?? []);
       } catch (error) {
-        console.error("FRAMEFORGE collective loading failed:", error);
+        console.error("SéNak collective loading failed:", error);
       } finally {
         setLoading(false);
       }

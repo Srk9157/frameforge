@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: {
     default: "Studio",
-    template: "%s | FRAMEFORGE Studio",
+    template: "%s | SéNak Studio",
   },
   robots: {
     index: false,

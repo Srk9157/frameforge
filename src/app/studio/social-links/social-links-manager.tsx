@@ -37,7 +37,7 @@ export default function SocialLinksManager() {
 
       setLinks(data ?? []);
     } catch (error) {
-      console.error("FRAMEFORGE social links loading failed:", error);
+      console.error("SéNak social links loading failed:", error);
       setMessage("Unable to load social links. Please try again.");
     } finally {
       setLoading(false);
@@ -114,7 +114,7 @@ export default function SocialLinksManager() {
       setForm(emptyForm);
       await loadLinks();
     } catch (error) {
-      console.error("FRAMEFORGE social link save failed:", error);
+      console.error("SéNak social link save failed:", error);
       setMessage("Unable to save this social link. Please check the details and try again.");
     } finally {
       setSaving(false);
@@ -128,7 +128,7 @@ export default function SocialLinksManager() {
       .eq("id", link.id);
 
     if (error) {
-      console.error("FRAMEFORGE social link update failed:", error);
+      console.error("SéNak social link update failed:", error);
       setMessage("Unable to update publishing status.");
       return;
     }
@@ -149,7 +149,7 @@ export default function SocialLinksManager() {
       .eq("id", link.id);
 
     if (error) {
-      console.error("FRAMEFORGE social link deletion failed:", error);
+      console.error("SéNak social link deletion failed:", error);
       setMessage("Unable to delete this social link.");
       return;
     }
@@ -166,7 +166,7 @@ export default function SocialLinksManager() {
         <div>
           <span className="ff-eyebrow">STUDIO / SOCIAL PRESENCE</span>
           <h1>Social Links<span>.</span></h1>
-          <p>Manage the platforms that connect FRAMEFORGE to the world.</p>
+          <p>Manage the platforms that connect SéNak to the world.</p>
         </div>
 
         <div className="ff-manager-count">

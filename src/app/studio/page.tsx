@@ -8,7 +8,7 @@ export default async function StudioDashboard() {
     <main className="studio-dashboard">
       <aside className="studio-sidebar">
         <a href="/" className="studio-dashboard-brand">
-          FRAMEFORGE<span>®</span>
+          SéNak<span>®</span>
         </a>
 
         <p className="studio-sidebar-label">WORKSPACE</p>
@@ -35,7 +35,7 @@ export default async function StudioDashboard() {
       <section className="studio-main">
         <header className="studio-topbar">
           <div>
-            <span className="studio-topbar-label">FRAMEFORGE / STUDIO</span>
+            <span className="studio-topbar-label">SéNak / STUDIO</span>
             <h1>Overview<span>.</span></h1>
           </div>
           <div className="studio-user">
@@ -52,7 +52,7 @@ export default async function StudioDashboard() {
           <h2>GOOD TO HAVE YOU<br />BACK IN THE <em>FRAME.</em></h2>
           <p>
             Your ideas, projects and collective work come together here.
-            This is the control room for FRAMEFORGE.
+            This is the control room for SéNak.
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export default async function StudioDashboard() {
           <article className="studio-overview-card">
             <span>02</span>
             <h3>Services</h3>
-            <p>Update what FRAMEFORGE offers.</p>
+            <p>Update what SéNak offers.</p>
             <small>CREATIVE DISCIPLINES</small>
           </article>
 
@@ -95,7 +95,7 @@ export default async function StudioDashboard() {
         </div>
 
         <div className="studio-bottom-note">
-          <span>FRAMEFORGE® STUDIO</span>
+          <span>SéNak® STUDIO</span>
           <span>IDEAS FORGED INTO STORIES.</span>
         </div>
       </section>

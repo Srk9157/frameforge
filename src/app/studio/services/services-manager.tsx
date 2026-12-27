@@ -296,7 +296,7 @@ export default function ServicesManager() {
     <main className="studio-main">
       <header className="studio-topbar">
         <div>
-          <span className="studio-topbar-label">FRAMEFORGE / STUDIO</span>
+          <span className="studio-topbar-label">SéNak / STUDIO</span>
           <h1>Services<span>.</span></h1>
         </div>
 
@@ -313,7 +313,7 @@ export default function ServicesManager() {
           <em>BRING TO LIFE.</em>
         </h2>
         <p>
-          Define and manage the creative capabilities that FRAMEFORGE
+          Define and manage the creative capabilities that SéNak
           brings to every collaboration.
         </p>
       </section>
