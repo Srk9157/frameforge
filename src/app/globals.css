@@ -3758,3 +3758,45 @@ h2 em { color: var(--orange); font-style: normal; }
     animation: none;
   }
 }
+.studio-logout-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studio-logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: #aaa69e;
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.studio-logout-button:hover:not(:disabled) {
+  color: var(--orange);
+  border-color: var(--orange);
+  background: #171411;
+}
+
+.studio-logout-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.studio-logout-button span {
+  font-size: 14px;
+}
+
+.studio-logout-error {
+  margin: 0;
+  color: #ff6b6b;
+  font-size: 11px;
+  line-height: 1.5;
+}

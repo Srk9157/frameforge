@@ -1,4 +1,4 @@
-
+import LogoutButton from "./logout-button";
 import { requireStudioAdmin } from "@/lib/studio-auth";
 
 export default async function StudioDashboard() {
@@ -26,10 +26,11 @@ export default async function StudioDashboard() {
           <a href="#settings">Site settings</a>
         </nav>
 
-        <div className="studio-sidebar-bottom">
-          <span>PRIVATE WORKSPACE</span>
-          <a href="/">VIEW WEBSITE ↗</a>
-        </div>
+       <div className="studio-sidebar-bottom">
+  <span>PRIVATE WORKSPACE</span>
+  <LogoutButton />
+  <a href="/">VIEW WEBSITE â†—</a>
+</div>
       </aside>
 
       <section className="studio-main">
