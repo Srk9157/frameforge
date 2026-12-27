@@ -1,4 +1,4 @@
-
+import { isStudioOwner } from "@/lib/studio-owner";
 import { NextRequest, NextResponse } from "next/server";
 import { getStudioAdmin } from "@/lib/studio-auth";
 import { getStudioAdminService } from "@/lib/studio-admin-service";
@@ -79,7 +79,7 @@ export async function GET(request: NextRequest) {
           ...user,
           createdAt: membership?.created_at ?? null,
           isCurrentUser: user.id === actor.id,
-          isOwner: user.id === process.env.FRAMEFORGE_OWNER_USER_ID,
+          isOwner: isStudioOwner(user.id),
         };
       })
       .filter((user) => {
@@ -222,21 +222,12 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    const ownerId = process.env.FRAMEFORGE_OWNER_USER_ID;
-
-    if (!ownerId) {
-      return NextResponse.json(
-        { error: "Owner protection is not configured. Revocation is disabled." },
-        { status: 503 }
-      );
-    }
-
-    if (userId === ownerId) {
-      return NextResponse.json(
-        { error: "The SéNak owner account cannot be removed." },
-        { status: 403 }
-      );
-    }
+  if (isStudioOwner(userId)) {
+  return NextResponse.json(
+    { error: "The SéNak owner account cannot be removed." },
+    { status: 403 }
+  );
+}
 
     const pool = await getAdminDatabasePool();
 

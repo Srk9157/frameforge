@@ -182,7 +182,11 @@ export default function AdministratorsManager() {
 
         <div className="studio-welcome">
           <p className="studio-eyebrow">ACCESS CONTROL</p>
-          <h2>THE PEOPLE BEHIND<br />THE <em>CONTROL ROOM.</em></h2>
+          <h2>
+            THE PEOPLE BEHIND
+            <br />
+            THE <em>CONTROL ROOM.</em>
+          </h2>
           <p>
             Invite people to manage SéNak with their own individual
             accounts. You can review who has access here.
